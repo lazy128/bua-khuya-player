@@ -1,78 +1,37 @@
 <!doctype html>
 <html lang="vi">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Bữa Khuya · Jumpscare</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bữa Khuya · Jumpscare">
-<meta property="og:description" content="Clip ngắn có hình ảnh bất ngờ và âm thanh lớn.">
+<meta property="og:description" content="Clip ngắn có hình ảnh bất ngờ. Tự phát ở chế độ tắt tiếng.">
 <style>
-  :root { color-scheme: dark; font: 16px system-ui, sans-serif; background: #0e1011; color: #f5f2e9; }
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 45% 15%, #282a22, transparent 65%); }
-  main { width: min(640px, 100%); }
-  h1 { font: 500 clamp(2.8rem, 10vw, 5rem)/1 Georgia, serif; margin: 0 0 12px; }
-  p { color: #c7c5ba; line-height: 1.5; margin: 0; }
-  .screen { margin: 26px 0 20px; overflow: hidden; background: #050505; border: 1px solid #3c3d34; border-radius: 14px; }
-  video { display: block; width: 100%; height: min(49dvh, 350px); object-fit: contain; background: #000; }
-  .screen:fullscreen { width: 100%; height: 100%; margin: 0; background: #000; border: 0; border-radius: 0; }
-  .screen:fullscreen video { width: 100%; height: 100%; }
-  button { cursor: pointer; border: 0; padding: 13px 19px; border-radius: 7px; font: 700 1rem system-ui; color: #181911; background: #e8e4ae; }
-  button:hover { background: #fff3b8; }
-  button:focus-visible, a:focus-visible { outline: 3px solid #a5baf1; outline-offset: 4px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
-  a { color: #dddbd0; }
-  #status { margin-top: 12px; }
+  html, body { margin: 0; width: 100%; height: 100%; background: #000; }
+  video { display: block; width: 100%; height: 100dvh; object-fit: contain; }
 </style>
-<main>
-  <h1>Bữa Khuya</h1>
-  <p>Clip có hình ảnh bất ngờ và âm thanh lớn. Khi clip kết thúc, trình phát tự thoát toàn màn hình.</p>
-  <div class="screen" id="screen">
-    <video id="clip" src="https://campuchiavd.github.io/vdff.mp4" preload="metadata" playsinline controls aria-label="Video Bữa Khuya"></video>
-  </div>
-  <div class="actions">
-    <button id="start" type="button">Phát toàn màn hình</button>
-    <a href="https://campuchiavd.github.io/vdff.mp4">Mở MP4 trực tiếp</a>
-  </div>
-  <p id="status" role="status"></p>
-</main>
+</head>
+<body>
+<video src="https://campuchiavd.github.io/vdff.mp4" autoplay muted playsinline preload="auto"
+       tabindex="0" aria-label="Clip jumpscare Bữa Khuya. Nhấn M để bật hoặc tắt tiếng."></video>
 <script>
-  const screen = document.querySelector('#screen');
-  const clip = document.querySelector('#clip');
-  const start = document.querySelector('#start');
-  const status = document.querySelector('#status');
-
-  start.addEventListener('click', () => {
-    status.textContent = '';
-    if (clip.ended) clip.currentTime = 0;
-
-    const fullscreenTarget = screen.requestFullscreen ? screen : clip;
-    if (!document.fullscreenElement && fullscreenTarget.requestFullscreen) {
-      fullscreenTarget.requestFullscreen().catch(() => {
-        status.textContent = 'Trình duyệt không mở được toàn màn hình. Video vẫn phát trong trang.';
-      });
-    } else if (!document.fullscreenElement && clip.webkitEnterFullscreen) {
-      try { clip.webkitEnterFullscreen(); } catch { /* Native video controls remain available. */ }
+  const video = document.querySelector('video');
+  const resume = () => {
+    if (video.ended) video.currentTime = 0;
+    if (video.paused) video.play().catch(() => {});
+  };
+  video.addEventListener('click', resume);
+  document.addEventListener('keydown', (event) => {
+    if (event.key.toLowerCase() === 'm') video.muted = !video.muted;
+    if (event.code === 'Space') {
+      event.preventDefault();
+      if (video.paused) resume();
+      else video.pause();
     }
-
-    clip.play().catch(() => {
-      status.textContent = 'Không phát được clip. Thử bấm Play trong trình phát hoặc mở MP4 trực tiếp.';
-    });
   });
-
-  clip.addEventListener('ended', () => {
-    if (document.fullscreenElement === screen || document.fullscreenElement === clip) {
-      document.exitFullscreen().catch(() => {});
-    } else if (clip.webkitDisplayingFullscreen && clip.webkitExitFullscreen) {
-      clip.webkitExitFullscreen();
-    }
-    status.textContent = 'Đã phát hết clip.';
-    start.textContent = 'Xem lại toàn màn hình';
-  });
-
-  clip.addEventListener('error', () => {
-    status.textContent = 'Không tải được MP4. Thử mở link trực tiếp.';
-  });
+  resume();
 </script>
+</body>
 </html>
