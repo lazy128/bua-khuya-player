@@ -7,14 +7,14 @@
 <title>Bữa Khuya · Jumpscare</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bữa Khuya · Jumpscare">
-<meta property="og:description" content="Clip ngắn có hình ảnh bất ngờ. Tự phát ở chế độ tắt tiếng.">
+<meta property="og:description" content="Clip ngắn có hình ảnh bất ngờ và âm thanh lớn.">
 <style>
   html, body { margin: 0; width: 100%; height: 100%; background: #000; }
   video { display: block; width: 100%; height: 100dvh; object-fit: contain; }
 </style>
 </head>
 <body>
-<video src="https://campuchiavd.github.io/vdff.mp4" autoplay muted playsinline preload="auto"
+<video src="https://campuchiavd.github.io/vdff.mp4" playsinline preload="auto"
        tabindex="0" aria-label="Clip jumpscare Bữa Khuya. Nhấn M để bật hoặc tắt tiếng."></video>
 <script>
   const video = document.querySelector('video');
@@ -22,7 +22,10 @@
     if (video.ended) video.currentTime = 0;
     if (video.paused) video.play().catch(() => {});
   };
-  video.addEventListener('click', resume);
+  video.addEventListener('click', () => {
+    video.muted = false;
+    resume();
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key.toLowerCase() === 'm') video.muted = !video.muted;
     if (event.code === 'Space') {
@@ -31,7 +34,11 @@
       else video.pause();
     }
   });
-  resume();
+  video.play().catch((error) => {
+    if (error.name !== 'NotAllowedError') return;
+    video.muted = true;
+    resume();
+  });
 </script>
 </body>
 </html>
