@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Bữa Khuya · Jumpscare</title>
+<title>Late Night · Jumpscare</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Bữa Khuya · Jumpscare">
-<meta property="og:description" content="Nhấn M để mở clip có hình ảnh bất ngờ và âm thanh lớn.">
+<meta property="og:title" content="Late Night · Jumpscare">
+<meta property="og:description" content="Press M to start a short clip with a jump scare and loud audio.">
 <style>
   :root { color-scheme: dark; font: 16px system-ui, sans-serif; background: #000; color: #eee; }
   * { box-sizing: border-box; }
@@ -25,13 +25,13 @@
 </head>
 <body>
 <main id="gate">
-  <p id="instruction">Nhấn M để vào xem</p>
-  <button id="enter" type="button" aria-label="M — mở video có tiếng">M</button>
-  <p>Clip có hình ảnh bất ngờ và âm thanh lớn.</p>
+  <p id="instruction">Press M to enter</p>
+  <button id="enter" type="button" aria-label="M — play with sound">M</button>
+  <p>Contains a jump scare and loud audio.</p>
   <p id="status" role="status" hidden></p>
 </main>
 <div id="screen" hidden>
-  <video id="clip" src="https://campuchiavd.github.io/vdff.mp4" playsinline preload="metadata" aria-label="Clip jumpscare Bữa Khuya"></video>
+  <video id="clip" src="https://campuchiavd.github.io/vdff.mp4" playsinline preload="metadata" aria-label="Late Night jump scare video"></video>
 </div>
 <script>
   const gate = document.querySelector('#gate');
@@ -60,7 +60,7 @@
       await leaveFullscreen();
       screen.hidden = true;
       gate.hidden = false;
-      status.textContent = 'Không phát được clip. Nhấn M để thử lại.';
+      status.textContent = 'The clip could not play. Press M to try again.';
       status.hidden = false;
       enter.focus();
     });
@@ -74,7 +74,7 @@
     await leaveFullscreen();
     screen.hidden = true;
     gate.hidden = false;
-    instruction.textContent = 'Nhấn M để xem lại';
+    instruction.textContent = 'Press M to watch again';
     enter.focus();
   });
 </script>
